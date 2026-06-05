@@ -1947,6 +1947,9 @@ Keys:
     srli t0, t3, 14    # R >> 14
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -2160,6 +2163,9 @@ Keys:
     slli t2, t3, 15         # R << 15
     srli t0, t3, 13    # R >> 13
     or   t0, t0, t2              # t0 = R circular shift
+
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
 
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
@@ -2375,6 +2381,9 @@ Keys:
     srli t0, t3, 11    # R >> 11
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -2588,6 +2597,9 @@ Keys:
     slli t2, t3, 19         # R << 19
     srli t0, t3, 9    # R >> 9
     or   t0, t0, t2              # t0 = R circular shift
+
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
 
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
@@ -2803,6 +2815,9 @@ Keys:
     srli t0, t3, 7    # R >> 7
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -3016,6 +3031,9 @@ Keys:
     slli t2, t3, 23         # R << 23
     srli t0, t3, 5    # R >> 5
     or   t0, t0, t2              # t0 = R circular shift
+
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
 
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
@@ -3231,6 +3249,9 @@ Keys:
     srli t0, t3, 3    # R >> 3
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -3445,6 +3466,9 @@ Keys:
     srli t0, t3, 1    # R >> 1
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -3658,6 +3682,9 @@ Keys:
     slli t2, t3, 0         # R << 0
     srli t0, t3, 28    # R >> 28
     or   t0, t0, t2              # t0 = R circular shift
+
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
 
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28

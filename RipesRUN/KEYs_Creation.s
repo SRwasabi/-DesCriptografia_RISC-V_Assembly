@@ -419,6 +419,7 @@ Keys:
     li   t2, 0xFFFFFFF           # Mascara para pegar os 28 bits
     and  t3, t6, t2              # t3 = R (28 bits inferiores)
     la   t5, SUB_keys            # t5 = ponteiro base para subchaves
+    li t6, 0xFFFFFFF
 
     # ==========================================================
     # Geracao das 16 subchaves (PC-2 incluido em cada uma)
@@ -1078,6 +1079,9 @@ Keys:
     srli t0, t3, 22    # R >> 22
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -1291,6 +1295,9 @@ Keys:
     slli t2, t3, 8         # R << 8
     srli t0, t3, 20    # R >> 20
     or   t0, t0, t2              # t0 = R circular shift
+
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
 
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
@@ -1506,6 +1513,9 @@ Keys:
     srli t0, t3, 18    # R >> 18
     or   t0, t0, t2              # t0 = R circular shift
 
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
+
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
     or   t1, t1, t0              # t1 = bloco de 56 bits combinado
@@ -1719,6 +1729,9 @@ Keys:
     slli t2, t3, 12         # R << 12
     srli t0, t3, 16    # R >> 16
     or   t0, t0, t2              # t0 = R circular shift
+
+    and  t1, t1, t6        # Limpa lixo de L acima do bit 27
+    and  t0, t0, t6        # Limpa lixo de R acima do bit 27
 
     # -- Combina L|R em 56 bits --
     slli t1, t1, 28              # posiciona L nos bits 55..28
